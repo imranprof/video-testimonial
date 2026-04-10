@@ -75,6 +75,7 @@
       background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
       color: white;
       z-index: 2;
+      transition: opacity 0.3s ease;
     }
 
     /* SVG Play Button */
@@ -215,32 +216,25 @@
       const video = card.querySelector("video");
       const button = card.querySelector(".play-btn");
 
-      // First click
       button.addEventListener("click", (e) => {
         e.stopPropagation();
-
         hasUserInteracted = true;
-
         startPlaying(card, video);
       });
 
-      // Hover play
       card.addEventListener("mouseenter", () => {
         if (!hasUserInteracted) return;
-
         startPlaying(card, video);
       });
 
-      // Stop on leave
       card.addEventListener("mouseleave", () => {
         if (!hasUserInteracted) return;
-
         stopPlaying(card, video);
       });
     });
 
     function startPlaying(card, video) {
-      // Stop previous video
+      // Stop previous
       if (currentVideo && currentVideo !== video) {
         const prevCard = currentVideo.closest(".card");
 
@@ -249,9 +243,8 @@
 
         prevCard.classList.remove("playing");
 
-        const prevBtn = prevCard.querySelector(".play-btn");
-        prevBtn.style.opacity = "1";
-        prevBtn.style.pointerEvents = "auto";
+        // ✅ show previous UI again
+        toggleUI(prevCard, true);
       }
 
       currentVideo = video;
@@ -259,10 +252,8 @@
       card.classList.add("playing");
       video.muted = false;
 
-
-      const btn = card.querySelector(".play-btn");
-      btn.style.opacity = "0";
-      btn.style.pointerEvents = "none";
+      // ✅ hide current UI
+      toggleUI(card, false);
 
       video.play().catch(err => console.log(err));
     }
@@ -273,11 +264,29 @@
 
       card.classList.remove("playing");
 
+      // ✅ show UI again
+      toggleUI(card, true);
+    }
+
+    // 🔥 Reusable function
+    function toggleUI(card, show) {
       const btn = card.querySelector(".play-btn");
-      btn.style.opacity = "1";
-      btn.style.pointerEvents = "auto";
+      const overlay = card.querySelector(".overlay");
+
+      if (show) {
+        btn.style.opacity = "1";
+        btn.style.pointerEvents = "auto";
+
+        overlay.style.opacity = "1";
+      } else {
+        btn.style.opacity = "0";
+        btn.style.pointerEvents = "none";
+
+        overlay.style.opacity = "0";
+      }
     }
   </script>
+
 
 
 </body>
