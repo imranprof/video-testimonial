@@ -234,7 +234,7 @@
     });
 
     function startPlaying(card, video) {
-      // Stop previous
+
       if (currentVideo && currentVideo !== video) {
         const prevCard = currentVideo.closest(".card");
 
@@ -243,7 +243,7 @@
 
         prevCard.classList.remove("playing");
 
-        // ✅ show previous UI again
+
         toggleUI(prevCard, true);
       }
 
@@ -252,7 +252,7 @@
       card.classList.add("playing");
       video.muted = false;
 
-      // ✅ hide current UI
+
       toggleUI(card, false);
 
       video.play().catch(err => console.log(err));
@@ -264,11 +264,11 @@
 
       card.classList.remove("playing");
 
-      // ✅ show UI again
+
       toggleUI(card, true);
     }
 
-    // 🔥 Reusable function
+
     function toggleUI(card, show) {
       const btn = card.querySelector(".play-btn");
       const overlay = card.querySelector(".overlay");
